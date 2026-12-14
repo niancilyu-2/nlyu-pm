@@ -15,6 +15,9 @@ no public issues, forum, or app store still gets repository constraints, competi
 comparison, and a prototype; its discovery brief is marked `provisional` if customer
 signals fall below target, and says so.
 
+In an unattended run nothing below is asked: `unattended.md`, "BYOP case", says where
+each answer comes from.
+
 ## Step A. Where the code is
 
 Decided by workspace mode (see `workspace.md`):

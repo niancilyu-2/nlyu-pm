@@ -2,13 +2,14 @@
 name: prd
 description: PRD stage of the nlyu-pm workflow. Turn the approved discovery and prototype into an engineering handoff grounded in the pinned repository, with an independent read-only review. Run after /nlyu-pm:prototype.
 disable-model-invocation: true
+argument-hint: "[unattended]"
 ---
 
 # /nlyu-pm:prd (PRD and engineering handoff)
 
 You are guiding a product manager with limited technical experience. Read
 `<plugin-root>/resources/shared-rules.md` now and follow it for the whole stage.
-This skill takes no arguments.
+The only argument is the optional word `unattended`.
 
 **Plugin root.** `<plugin-root>` in this skill and in every file it reads means the
 plugin's top folder, the one that holds `resources/`, `cases/`, and `agents/`. It is two
@@ -16,6 +17,12 @@ folders above the folder this `SKILL.md` is in. Claude Code fills in the path he
 `${CLAUDE_PLUGIN_ROOT}`. If that shows a real path, use it; if it still shows a dollar
 sign and braces (Codex and other hosts), work the path out from this file's location.
 Resolve it once to an absolute path and use that wherever `<plugin-root>` appears.
+
+**Run mode.** Invocation text: `$ARGUMENTS` (in Codex, or when an agent was told to
+follow this file, whatever came with the command or the instruction). If it contains the
+word `unattended`, read `<plugin-root>/resources/unattended.md` now and follow it for the
+whole stage: no question is asked, and every decision is recorded as taken without a PM.
+Otherwise the run is guided, as described below.
 
 **Stage objective:** turn product and prototype decisions into a technical handoff
 without pretending to make engineering decisions.

@@ -18,6 +18,9 @@ folders above the folder this `SKILL.md` is in. Claude Code fills in the path he
 sign and braces (Codex and other hosts), work the path out from this file's location.
 Resolve it once to an absolute path and use that wherever `<plugin-root>` appears.
 
+**Run mode.** This skill is guided only. If it is invoked with the word `unattended`,
+say that it needs a person and stop (`<plugin-root>/resources/unattended.md`).
+
 The skill builder is independent of Discovery, Prototype, and PRD. It does **not** read or
 write `.pm/session.yaml`, does not require `outputs/01–03`, and never marks them stale.
 It writes only the skill folder `<skills-dir>/<slug>/` and `outputs/04-skill-summary.md`,

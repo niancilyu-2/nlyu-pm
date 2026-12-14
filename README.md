@@ -12,7 +12,7 @@
 ║   6 skills · 2 adversarial reviewer agents · 5 example cases or BYOR              ║
 ║   Claude desktop app (Code tab) · Claude Code CLI · OpenAI Codex                  ║
 ║                                                                                   ║
-║   v0.11.2 · November 17, 2026 · MIT · Claude plugin directory: pending            ║
+║   v0.12.0 · December 13, 2026 · MIT · Claude plugin directory: pending            ║
 ║                                                                                   ║
 ╚═══════════════════════════════════════════════════════════════════════════════════╝
 ```
@@ -26,16 +26,18 @@ A plugin for Claude Code and OpenAI Codex. It works on your own project or repos
 and five open-source example cases are included to try it on first. Your code is read
 and never changed.
 
+Quick install, in Claude Code:
+
+```text
+/plugin install nlyu-pm --marketplace niancilyu-2/nlyu-pm
+```
+
+If your version does not know `--marketplace`, run `/plugin marketplace add
+niancilyu-2/nlyu-pm`, then `/plugin install nlyu-pm@nlyu-pm`.
+
 In the Claude desktop app:
 **Settings**, **Plugins**, **Add**, **Add marketplace**, **Add from
 a repo**, paste `https://github.com/niancilyu-2/nlyu-pm`, then install **nlyu-pm**.
-
-In a terminal:
-
-```text
-/plugin marketplace add niancilyu-2/nlyu-pm
-/plugin install nlyu-pm@nlyu-pm
-```
 
 In Codex (CLI, IDE extension, or app):
 
@@ -59,6 +61,7 @@ standalone HTML file. The docs use the Claude Code names.
 - [Using it](#using-it)
   - [Your own project or repo (BYOP)](#your-own-project-or-repo-byop)
   - [Example cases to try it on](#example-cases-to-try-it-on)
+  - [Running it from an agent pipeline](#running-it-from-an-agent-pipeline)
   - [Guardrails and limits](#guardrails-and-limits)
 - [Reference](#reference)
   - [Documentation](#documentation)
@@ -150,7 +153,7 @@ so you always know where you are.
 - **State in files.** Decisions and drafts live in files, so a new session loses nothing.
 - **Budgets.** Research runs on a fixed fetch budget, and every reply shows what has been
   spent.
-- **One job per skill.** Each skill does one thing and runs only when typed.
+- **One job per skill.** Each skill does one thing and runs only when asked for by name.
 
 ## Setup
 
@@ -215,6 +218,21 @@ Each case has three focus areas, listed in
 [docs/TEST-WALKTHROUGH.md](docs/TEST-WALKTHROUGH.md). Only the folders a focus area needs
 are downloaded. ERPNext is larger and downloads two repositories.
 
+### Running it from an agent pipeline
+
+Every stage has two ways to run. Guided is the default: you answer each check-in.
+Add the word `unattended` and the stage asks nothing, for example:
+
+```text
+/nlyu-pm:scout unattended
+```
+
+It takes each decision from answers given in advance or from its own recommendation,
+records which, and marks every file `(unattended)` until a PM confirms it. Sources behind
+a sign-in stay off, and the evidence floor and both reviewers still apply.
+[docs/UNATTENDED.md](docs/UNATTENDED.md) has the commands for Claude Code, Codex, and
+worker agents, and the answers file.
+
 ### Guardrails and limits
 
 - Public information and made-up data by default. No password, token, or key ever enters
@@ -237,6 +255,7 @@ are downloaded. ERPNext is larger and downloads two repositories.
 | [docs/skills/](docs/skills/) | One page per skill |
 | [docs/SETUP.md](docs/SETUP.md) | Install steps for the Claude desktop app, Claude Code in a terminal, and Codex |
 | [docs/TEST-WALKTHROUGH.md](docs/TEST-WALKTHROUGH.md) | Every stage and every example case, step by step |
+| [docs/UNATTENDED.md](docs/UNATTENDED.md) | Running the stages from an agent pipeline, with no person answering |
 
 ### Repository layout
 

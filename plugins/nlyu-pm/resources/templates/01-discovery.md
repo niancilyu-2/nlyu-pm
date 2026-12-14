@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | draft / provisional / approved |
+| Status | draft / provisional / approved (add `(unattended)` when no PM decided) |
 | Product · focus area | <case id> · <lane id> |
 | User you design for · your brief | <persona> · <mandate> |
 | Code snapshot | <owner/repo or folder name @ short sha> (primary; add "working tree has uncommitted changes" if true); <companion, if any> |

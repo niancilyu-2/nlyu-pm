@@ -88,10 +88,15 @@ for skill in skills:
         fail(f"{rel}/agents/openai.yaml: missing or lacks 'allow_implicit_invocation: false' (Codex manual-only)")
     if f"`/nlyu-pm:{skill}`" not in host_section or f"`${skill}`" not in host_section:
         fail(f"shared-rules.md section 11: host table does not list /nlyu-pm:{skill} and ${skill}")
+    if "**Run mode.**" not in text or "unattended" not in text:
+        fail(f"{rel}/SKILL.md: missing the 'Run mode' paragraph (guided or unattended)")
     if not (ROOT / "docs" / "skills" / f"{skill}.md").is_file():
         fail(f"docs/skills/{skill}.md: no page for this skill")
     if f"docs/skills/{skill}.md" not in readme:
         fail(f"README.md: no link to docs/skills/{skill}.md")
+
+if not (PLUGIN / "resources" / "unattended.md").is_file():
+    fail("plugins/nlyu-pm/resources/unattended.md: missing")
 
 count = re.search(r"^║\s+(\d+) skills ·", readme, re.M)
 if not count or int(count.group(1)) != len(skills):

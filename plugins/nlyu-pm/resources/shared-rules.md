@@ -9,6 +9,9 @@ The plugin runs in Claude Code and in Codex. These files are written in Claude C
 terms (`/nlyu-pm:scout`, "Claude", `<skills-dir>` for the project skills folder). Section
 11 says what each of those means on the host you are running in; read it before the rest.
 
+A stage runs guided, with a PM answering, unless its invocation contains the word
+`unattended` (section 12).
+
 ## 1. Who decides what
 
 Claude supplies evidence, options, drafts, and challenges. Claude does not make the
@@ -309,3 +312,13 @@ review file's `Reviewer` row.
 A workspace can move between hosts between stages. Only `<skills-dir>` differs, so a
 skill built with `/nlyu-pm:create-skill` on one host must be copied to the other host's
 skills folder to appear there.
+
+## 12. Guided or unattended
+
+Guided is the default, and everything above describes it. When the invocation contains
+the word `unattended`, read `unattended.md` and follow it for the whole stage. It replaces
+the parts of sections 1, 2, and 3 that assume a person is answering, and nothing else:
+sections 4 to 11 apply unchanged. Nothing but that word turns it on.
+
+A guided run that finds `stages.<stage>.unattended: true` in `session.yaml` follows
+"When a PM takes over" in `unattended.md` before anything else.

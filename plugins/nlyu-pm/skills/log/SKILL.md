@@ -18,6 +18,10 @@ folders above the folder this `SKILL.md` is in. Claude Code fills in the path he
 sign and braces (Codex and other hosts), work the path out from this file's location.
 Resolve it once to an absolute path and use that wherever `<plugin-root>` appears.
 
+**Run mode.** If the invocation text below starts with the word `unattended`, read
+`<plugin-root>/resources/unattended.md` and follow its Log row: file the rest of the
+text and ask nothing. Otherwise the run is guided.
+
 **Stage objective:** keep evidence arriving between research passes, in the PM's own
 working rhythm, without turning each note into a meeting.
 

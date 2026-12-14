@@ -24,7 +24,7 @@ readiness:
   search: ok                     # ok | unavailable            (web search tool)
   feeds: [fetch, search]         # which of the two worked
   reddit_rss: false              # opt-in; true only if the PM asked for Reddit RSS
-  browser_test: confirmed        # confirmed | unconfirmed
+  browser_test: confirmed        # confirmed | unconfirmed | skipped (unattended run)
   design: unknown                # available | unavailable | unknown  (PM typed /design; always unavailable in Codex)
   stopped_after_setup: true      # PM chose to stop after readiness
   notes: []
@@ -66,6 +66,7 @@ stages:
     approved_at: "2026-10-01T10:15:00Z"
     selected_opportunity: OPP-002
     provisional: false           # true when saved under a time cut, or when the review's coverage floor was not met
+    unattended: false            # true when the stage ran unattended and no PM has confirmed it (unattended.md); the same key under prototype and prd
     review: outputs/01-discovery-review.md
     fetches: .pm/fetches         # saved fetch text, one file per fetch, with index.md
     summary: "Discovery complete · 58 min · fetches 17/20 · searches 3/8 · items 24 · quotes 8/9 verified · gaps 1 · findings 3, blocking 1, all resolved · approved"
@@ -102,9 +103,10 @@ stale: []                        # e.g. [prototype, prd]
 decisions:                       # append-only
   - id: D-001
     stage: discovery
-    checkin: research-check      # case-check | research-check | evidence-review | priority-check | flow-check | prototype-check | scope-check | handoff-check | intake | weekly-check | workspace
+    checkin: research-check      # case-check | research-check | evidence-review | priority-check | flow-check | prototype-check | scope-check | handoff-check | intake | weekly-check | workspace | takeover
     claude_recommended: "Coverage is thin on mobile backup; continue with framing X"
     pm_decided: "Continue; accept the gap"
+    decided_by: pm               # pm | operator | agent (unattended.md); a missing key means pm
     reason: "Gap is documented; enough to prototype"
     at: "2026-10-01T09:50:00Z"
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | draft / ready-for-engineering-review (with the inputs in brackets when any was typed in at an intake) |
+| Status | draft / ready-for-engineering-review (with the inputs in brackets when any was typed in at an intake, and `(unattended)` when no PM decided) |
 | Approved | <date and time, or not yet> |
 | Revision | <n> |
 | Product · case lane | <product> · <lane> |
