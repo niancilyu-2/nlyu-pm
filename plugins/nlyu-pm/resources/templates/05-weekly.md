@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | complete / provisional |
+| Status | complete / provisional (add `(unattended)` when no PM answered) |
 | Window | <start> to <end> |
 | Captured with log | <n> notes · <n> signals |
 | Public sources | fetches <n>/8 · searches <n>/3 · new signals <n> |

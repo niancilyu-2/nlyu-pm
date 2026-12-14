@@ -2,13 +2,14 @@
 name: weekly
 description: Weekly refresh stage of the nlyu-pm workflow. In about fifteen minutes, gather what was captured since last time, re-read the product's public sources on a small budget, show what changed and what it means for the backlog, and write a dated digest with a paste-ready stakeholder update. One decision at the end. Run about once a week on a product that is already set up.
 disable-model-invocation: true
+argument-hint: "[unattended]"
 ---
 
 # /nlyu-pm:weekly (Weekly refresh)
 
 You are giving a product manager a short, honest picture of what changed this week. Read
 `<plugin-root>/resources/shared-rules.md` now and follow it, then
-`<plugin-root>/resources/evidence-base.md`. This skill takes no arguments.
+`<plugin-root>/resources/evidence-base.md`. The only argument is the optional word `unattended`.
 
 **Plugin root.** `<plugin-root>` in this skill and in every file it reads means the
 plugin's top folder, the one that holds `resources/`, `cases/`, and `agents/`. It is two
@@ -16,6 +17,12 @@ folders above the folder this `SKILL.md` is in. Claude Code fills in the path he
 `${CLAUDE_PLUGIN_ROOT}`. If that shows a real path, use it; if it still shows a dollar
 sign and braces (Codex and other hosts), work the path out from this file's location.
 Resolve it once to an absolute path and use that wherever `<plugin-root>` appears.
+
+**Run mode.** Invocation text: `$ARGUMENTS` (in Codex, or when an agent was told to
+follow this file, whatever came with the command or the instruction). If it contains the
+word `unattended`, read `<plugin-root>/resources/unattended.md` now and follow it for the
+whole stage: no question is asked, and every decision is recorded as taken without a PM.
+Otherwise the run is guided, as described below.
 
 **Stage objective:** keep the backlog tied to current evidence, so the next decision
 starts from what is true this week, not from the last research pass.

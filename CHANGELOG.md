@@ -5,6 +5,23 @@ All notable changes to the `nlyu-pm` plugin are recorded here. Bump `version` in
 `.claude-plugin/marketplace.json` whenever a changed build is distributed, otherwise existing installs will not refresh.
 Update the version line in the README banner at the same time.
 
+## 0.12.0 (2026-12-13)
+
+- Unattended runs, for agent pipelines. Add the word `unattended` to scout, prototype,
+  prd, weekly, or log and the stage asks nothing: each decision comes from answers given
+  in advance (`.pm/run.yaml` or the instruction) or from the stage's own recommendation,
+  and is recorded with `decided_by`. Output files are marked `(unattended)`, and the last
+  reply ends with a result block a pipeline can read. Guided runs are unchanged and stay
+  the default; nothing but the word turns the mode on.
+- An unattended run never reads a source behind a sign-in, never works in an unusual
+  folder, never moves the top opportunity in a weekly run, and saves the PRD as `draft`
+  when a product question is left open. The budget, the evidence floor, and both
+  reviewers apply as before.
+- A PM can take over: a guided run on an unattended stage lists the agent's decisions
+  and offers to confirm them or restart.
+- README: a one-line install command, and a section on running from an agent pipeline
+  with the details in `docs/UNATTENDED.md`.
+
 ## 0.11.2 (2026-11-17)
 
 - An unusual workspace folder is no longer refused. Readiness runs a workspace check

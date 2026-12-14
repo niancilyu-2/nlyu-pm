@@ -4,6 +4,8 @@ Run this the first time `/nlyu-pm:scout` starts in a workspace, or whenever `rea
 is `not-run` or `blocked`. It should take under ten minutes. Run it before you plan to start so
 problems surface early.
 
+In an unattended run, `unattended.md` says what replaces each question below.
+
 Report only one of three words, then the next action:
 
 | Result | Meaning |
