@@ -8,11 +8,19 @@ independent reviewer check it before you sign it off.
 `outputs/03-prd.md`, the PRD, with status `ready-for-engineering-review`, and
 `outputs/03-prd-review.md`, the review with each finding and how you settled it.
 
+The PRD is also the handoff. Its requirements, acceptance criteria, open questions, and
+code touchpoints are tables with a fixed shape, and each touchpoint names the
+requirements it serves, so the work can be split into issues straight from the file.
+[CONTRACT.md](../CONTRACT.md) describes the tables.
+
 ## Before you start
 
 A product that is set up. The PRD needs an opportunity and a flow. It takes them from
 the discovery brief and the prototype when they exist. For whichever is missing, Claude
 asks you for it in a short intake, and the PRD says which inputs were typed in.
+
+You can also start from an issue in your tracker: `/nlyu-pm:prd issue 412`, with the
+issue's text. The issue becomes the opportunity this stage works on.
 
 ## How a run goes
 

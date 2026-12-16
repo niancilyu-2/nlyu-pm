@@ -2,8 +2,8 @@
 
 For agent pipelines. Add the word `unattended` to a stage command and the stage asks
 nothing. It takes each decision from answers you give in advance or from its own
-recommendation, records which, and marks every file `(unattended)` so nobody mistakes it
-for a PM's decision.
+recommendation, records which, and saves every file as
+`awaiting-pm-approval (unattended)` so nobody mistakes it for a PM's decision.
 
 Without the word nothing changes: a PM answers each check-in, as before.
 
@@ -71,6 +71,7 @@ setup_only: false               # scout: set the product up and stop before rese
 restart: false                  # redo a stage that is already approved
 opportunity: null               # prototype or PRD with no discovery brief
 flow: null                      # PRD with no prototype
+issue: null                     # start from a tracker issue: its number or link, with its title and text
 answers: {}                     # any other question, by its header, for example `Now: OPP-002`
 ```
 
@@ -93,6 +94,12 @@ Needs: only for needs-input or blocked, what to supply or fix
 ```
 
 `.pm/session.yaml` holds the same state, with every decision and who took it.
+
+Where a guided run writes `approved` or `ready-for-engineering-review`, an unattended
+run writes `awaiting-pm-approval (unattended)`, and the PRD's `Approved by` row says
+`none`. A tool that waits for a PM's sign-off should look for those two words and will
+not find them until a PM confirms the run. [CONTRACT.md](CONTRACT.md) lists every file
+name, status word, and PRD table a tool can rely on.
 
 ## What it will not do
 

@@ -10,6 +10,13 @@ behind it, three opportunities in order, the one you chose and why. Beside it,
 `outputs/01-discovery-review.md` records what an independent reviewer found and how each
 finding was settled.
 
+## Starting from an issue
+
+Add an issue from your tracker to the command, `/nlyu-pm:scout issue 412` with its text,
+and the research is built around it: is the problem real, who has it, how else does it
+show up. The issue becomes one of the three opportunities, so you weigh the request
+against what the evidence found.
+
 ## How a run goes
 
 1. **Readiness** (first run only). Checks the folder, Git, a browser, and web access. You
