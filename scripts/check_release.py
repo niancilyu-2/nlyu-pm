@@ -2,8 +2,8 @@
 """Consistency checks for the nlyu-pm repository. No dependencies.
 
 Run from anywhere: python3 scripts/check_release.py
-Exits 1 and lists every problem if the version, the skill list, or the
-per-skill host files have drifted apart.
+Exits 1 and lists every problem if the version, the skill list, the
+per-skill host files, or the published contract have drifted apart.
 """
 import json
 import re
@@ -121,6 +121,72 @@ for key in ("composerIcon", "logo"):
     icon = interface.get(key)
     if icon and not (PLUGIN / icon).is_file():
         fail(f"plugins/nlyu-pm/plugin.json: {key} {icon!r} does not exist")
+
+# --- 6. The published contract matches what the plugin does ---------------
+contract = load(PLUGIN / "contract.json")
+templates = PLUGIN / "resources" / "templates"
+unattended_rules = read(PLUGIN / "resources" / "unattended.md")
+C = "plugins/nlyu-pm/contract.json"
+
+if not isinstance(contract.get("contract"), int):
+    fail(f"{C}: 'contract' must be a whole number")
+if contract.get("plugin_version") != claude_plugin.get("version"):
+    fail(f"{C}: plugin_version is {contract.get('plugin_version')}, the plugin is {claude_plugin.get('version')}")
+if sorted(contract.get("skills", [])) != skills:
+    fail(f"{C}: skills do not match the skill folders")
+agents = sorted(p.stem for p in (PLUGIN / "agents").glob("*.md"))
+if sorted(contract.get("reviewers", [])) != agents:
+    fail(f"{C}: reviewers do not match the files in agents/")
+
+starting = contract.get("starting", {})
+for key, marker in (("unattended_skills", "RESULT: blocked"), ("issue_skills", "**From an issue.**")):
+    listed = set(starting.get(key, []))
+    for skill in skills:
+        has = marker in read(PLUGIN / "skills" / skill / "SKILL.md")
+        if has != (skill in listed):
+            fail(f"{C}: starting.{key} {'lists' if skill in listed else 'leaves out'} {skill}, but its SKILL.md says otherwise")
+if starting.get("unattended_word") != "unattended" or str(starting.get("answers_file")) not in unattended_rules:
+    fail(f"{C}: starting.unattended_word or starting.answers_file is not what unattended.md describes")
+
+files = contract.get("files", {})
+workspace_rules = read(PLUGIN / "resources" / "workspace.md")
+for stage, key in (("discovery", "discovery"), ("prototype", "prototype_notes"), ("prd", "prd")):
+    name = files.get(key, "")
+    template = templates / name
+    if not name or not template.is_file():
+        fail(f"{C}: files.{key} is {name!r}, and there is no template of that name")
+        continue
+    row = re.search(r"^\| Status \|(.*)$", read(template), re.M)
+    for word in contract.get("status", {}).get(stage, []):
+        if not row or word not in row.group(1):
+            fail(f"{C}: status.{stage} lists {word!r}, which is not in the Status row of templates/{name}")
+    approved = contract.get("approved_by_a_pm", {}).get(stage)
+    if approved not in contract.get("status", {}).get(stage, []):
+        fail(f"{C}: approved_by_a_pm.{stage} is not one of status.{stage}")
+for folder in contract.get("folders", {}).get("outputs", []):
+    if f"{folder}/" not in workspace_rules:
+        fail(f"{C}: folders.outputs lists {folder!r}, which workspace.md does not mention")
+
+handoff = contract.get("prd_handoff", {})
+prd_template = read(templates / "03-prd.md") if (templates / "03-prd.md").is_file() else ""
+for row_name in handoff.get("header_rows", []):
+    if f"\n| {row_name} |" not in prd_template:
+        fail(f"{C}: prd_handoff.header_rows lists {row_name!r}, which is not a row of the PRD template's header")
+for name, table in handoff.get("tables", {}).items():
+    start = prd_template.find("\n" + table.get("under", "\0") + "\n")
+    header = re.search(r"^\|.*\|$", prd_template[start:], re.M) if start >= 0 else None
+    found = [c.strip() for c in header.group(0).strip("|").split("|")] if header else None
+    if found != table.get("columns"):
+        fail(f"{C}: prd_handoff.tables.{name} does not match the PRD template (template has {found})")
+
+for prefix in contract.get("ids", {}).values():
+    if f"`{prefix}-###`" not in shared_rules:
+        fail(f"{C}: ids lists {prefix!r}, which shared-rules.md does not define as `{prefix}-###`")
+for value in contract.get("unattended_result", []):
+    if f"`{value}`" not in unattended_rules:
+        fail(f"{C}: unattended_result lists {value!r}, which unattended.md does not")
+if not (ROOT / "docs" / "CONTRACT.md").is_file() or "docs/CONTRACT.md" not in readme:
+    fail("docs/CONTRACT.md: missing, or not linked from README.md")
 
 if problems:
     print(f"{len(problems)} problem(s):")

@@ -1,0 +1,76 @@
+{
+  "contract": 1,
+  "plugin": "nlyu-pm",
+  "plugin_version": "0.13.0",
+  "docs": "https://github.com/niancilyu-2/nlyu-pm/blob/main/docs/CONTRACT.md",
+  "skills": ["scout", "prototype", "prd", "log", "weekly", "create-skill"],
+  "commands": {"claude": "/nlyu-pm:<skill>", "codex": "$<skill>"},
+  "reviewers": ["discovery-reviewer", "prd-reviewer"],
+  "starting": {
+    "by_agent": "only after the person agrees to that stage, or when the instruction asks for it",
+    "unattended_word": "unattended",
+    "unattended_skills": ["scout", "prototype", "prd", "log", "weekly"],
+    "issue_argument": "issue <number, link, or text>",
+    "issue_skills": ["scout", "prototype", "prd"],
+    "answers_file": ".pm/run.yaml"
+  },
+  "folders": {"outputs": ["outputs", "pm-outputs"], "state": ".pm"},
+  "files": {
+    "discovery": "01-discovery.md",
+    "discovery_review": "01-discovery-review.md",
+    "prototype_notes": "02-prototype.md",
+    "prototype": "prototype/index.html",
+    "prd": "03-prd.md",
+    "prd_review": "03-prd-review.md",
+    "weekly": "weekly/<year>-W<week>.md",
+    "archive": "archive/<issue id or date>/"
+  },
+  "status_row": "the first word of the Status row is the status; brackets after it are detail",
+  "status": {
+    "discovery": ["draft", "provisional", "awaiting-pm-approval", "approved"],
+    "prototype": ["draft", "awaiting-pm-approval", "approved"],
+    "prd": ["draft", "awaiting-pm-approval", "ready-for-engineering-review"]
+  },
+  "approved_by_a_pm": {
+    "discovery": "approved",
+    "prototype": "approved",
+    "prd": "ready-for-engineering-review"
+  },
+  "prd_handoff": {
+    "file": "03-prd.md",
+    "header_rows": ["Status", "Approved", "Approved by", "Revision", "Product · case lane", "Issue", "Source commits", "Based on", "Review", "Run summary"],
+    "tables": {
+      "requirements": {
+        "under": "## 4. Functional requirements",
+        "columns": ["ID", "Requirement", "Priority (must / should / could)", "Traces to"]
+      },
+      "acceptance_criteria": {
+        "under": "## 5. Acceptance criteria",
+        "columns": ["ID", "Given / when / then", "Verifies"]
+      },
+      "open_questions": {
+        "under": "Open questions:",
+        "columns": ["ID", "Question", "Owner (product / engineering)", "Blocking (yes / no)", "Changes scope (yes / no)", "Bears on"]
+      },
+      "constraints": {
+        "under": "### Feasibility read",
+        "columns": ["Constraint", "Where (path, lines, commit)", "Re-checked in this stage", "What it means for this PRD", "Status"]
+      },
+      "touchpoints": {
+        "under": "Code touchpoints:",
+        "columns": ["Path", "What it is", "Label", "Requirements"]
+      }
+    }
+  },
+  "ids": {
+    "signal": "SIG",
+    "quote": "QUO",
+    "constraint": "CON",
+    "opportunity": "OPP",
+    "requirement": "REQ",
+    "acceptance_criterion": "AC",
+    "open_question": "OPEN",
+    "decision": "D"
+  },
+  "unattended_result": ["complete", "provisional", "draft", "needs-input", "blocked"]
+}

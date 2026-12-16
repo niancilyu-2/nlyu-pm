@@ -107,7 +107,9 @@ Fill every section. Apply the case's `exclusions` from `case.yaml`. Rules:
 - Include the approved main path and both alternate states; specify or explicitly exclude
   loading, empty, error, permission, and recovery behaviour.
 - No estimates, story points, delivery dates, or costs anywhere.
-- Open questions get `OPEN-###` with an owner and a yes/no on whether the answer changes
+- Open questions go in the section 10 table, with the requirements each bears on.
+  `Blocking` is yes when the PRD cannot be signed off until it is answered. Each gets
+  an `OPEN-###` with an owner and a yes/no on whether the answer changes
   scope, user behaviour, data or security behaviour, or acceptance criteria.
 - The Summary for engineering is written last, after the review, and read first.
 - The persona is the role from the case; synthetic names from the prototype do not enter
