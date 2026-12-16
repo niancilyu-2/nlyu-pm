@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | draft / approved. An unattended run writes `awaiting-pm-approval (unattended)` in place of `approved` |
-| Based on | outputs/01-discovery.md rev <n> · OPP-###, or OPP-### (PM-provided, no discovery brief) |
+| Based on | outputs/01-discovery.md rev <n> · OPP-###, or OPP-### (PM-provided, no discovery brief); add `· issue <id>` when the stage started from an issue |
 | Path used | Claude Design / HTML fallback |
 | File | outputs/prototype/index.html |
 | Surface · viewport | <surface> · <w>×<h> |

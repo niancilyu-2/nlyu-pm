@@ -36,6 +36,7 @@ setup_only: false               # scout: set the product up and stop before rese
 restart: false                  # redo a stage that is already approved
 opportunity: null               # prototype or PRD with no discovery brief: an OPP id, or two or three sentences
 flow: null                      # PRD with no prototype: a file in .pm/inbox/, or the main path as steps
+issue: null                     # start from an issue: its number or link, plus its title and text unless it is a public page
 answers: {}                     # any other question, by its header, for example `Now: OPP-002`
 ```
 
@@ -77,6 +78,7 @@ A choice with no check-in of its own (the product, the focus area, setup only) g
 | Research check-in | Continue. Spend one more fetch only on a rung that returned nothing, within budget. |
 | Evidence review | Apply every fix. Where a fix changes which opportunities stand, drop or replace the opportunity as the reviewer found. |
 | Priority | The recommended `Now`, `Next`, and `Later`. The reason is the lens that tipped it. |
+| Starting from an issue | The issue's text comes with the instruction or the run file, unless it is a public page; with neither, `needs-input`. The read-back is recorded, not asked. |
 | Starting without the earlier stage | Only with the input in hand: `opportunity` or the backlog's `Now` for the prototype, `flow` for the PRD. Otherwise `needs-input`, naming the earlier stage. |
 | Prototype | Flow from the opportunity and its quotes. Always the HTML path. Nothing is opened on screen. The walkthrough is the checklist only; write "not walked by a person" in the PM's rows. One revision, tied to a finding. |
 | PRD | Keep the two quotes with the most weight. Take each disposition as proposed. A blocking finding that needs a product decision the evidence does not settle stays a product open question, and the PRD is saved as `draft`. |

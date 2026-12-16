@@ -6,6 +6,9 @@ applies. When it does not, they take the same inputs from the PM in a short inta
 them honestly, and carry on. The full chain stays the strongest path, and a file built on
 it says so; a file started from an intake says that instead.
 
+A stage can also start from an issue in the team's tracker; "Starting from an issue"
+below covers that for all three product stages.
+
 ## What must exist first
 
 The product must be set up: `.pm/session.yaml` with a case and a focus area. If it is
@@ -47,6 +50,42 @@ section 6.
 4. Save the result as `.pm/intake/flow.md`, headed `PM-provided, not prototyped`, with the
    actor, the job, the steps, the two states, and the name of any file it was read from.
 5. Read it back in five lines. Record `D-###` with `checkin: intake`.
+
+## Starting from an issue
+
+`/nlyu-pm:scout`, `/nlyu-pm:prototype`, and `/nlyu-pm:prd` can start from an issue in the
+team's tracker. It arrives with the command (`/nlyu-pm:prd issue 412`, a link, or the
+pasted text), from the agent that started the stage, or as `issue:` in `.pm/run.yaml`
+for an unattended run. The issue says what is being asked for. It is not evidence that
+the problem is real or common.
+
+1. **Get the text.** Use the title and body that came with the invocation. If only a
+   number or a link came and the link is a public page, fetch it once and save it like
+   any fetch (`F-###`); a public issue is also logged as a signal, with its reactions and
+   comment count. Otherwise ask for the text in plain prose. Never sign in to a tracker
+   or read a private one yourself.
+2. **Save it** as `.pm/intake/issue-<id>.md`, headed `PM-provided, from issue <id>`, with
+   its title, link, and text. Remove personal names, email addresses, phone numbers, and
+   account numbers, as `/nlyu-pm:log` does.
+3. **Make it an opportunity.** Read back in three lines who is stuck, what they are
+   trying to do, and what goes wrong today, in the issue's terms, and let the PM correct
+   it. Write it to the backlog as an `OPP-###` with `Origin: issue <id>`, slot
+   `Candidate`, or reuse the one that already has that origin. Attach any logged signals
+   that speak to it. Record `D-###` with `checkin: intake`.
+4. **Carry on by stage.**
+   - Scout: the issue sets the focus area (ask only if it could sit in two) and the
+     search terms. The research asks whether the problem is real, who has it, and how
+     else it shows up. The issue's opportunity is one of the three drafted in Step 8, so
+     the priority check-in weighs the request against what the evidence found.
+   - Prototype and PRD: the issue's opportunity is the one to build on. Use the earlier
+     stage's file only if it was built for this issue (`stages.<stage>.issue`);
+     otherwise take what is missing through the intakes above.
+5. **Record it.** Set `stages.<stage>.issue: <id>`. The prototype notes and the PRD name
+   the issue in their `Based on` row, and the PRD in its `Issue` row.
+
+A new issue means the stage starts again. If the stage's approved files were built for a
+different issue, or for none, they are not overwritten: move them to
+`outputs/archive/<that issue's id, or today's date>/` first and say so.
 
 ## What changes downstream
 

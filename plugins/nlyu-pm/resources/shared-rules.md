@@ -116,7 +116,8 @@ from inside the PM's company given to `/nlyu-pm:log` (a call, a support thread, 
 message). All three keep the URL or file name and the date.
 
 A statement the PM typed at an intake (`intake.md`) is labelled `PM-provided` and is not
-evidence of any kind until a logged signal supports it.
+evidence of any kind until a logged signal supports it. The text of an issue a stage
+started from is labelled the same way.
 
 Stable IDs, assigned in order across every run and never reused within a workspace
 (`evidence-base.md` says how to continue the numbering):
@@ -163,6 +164,11 @@ Stable IDs, assigned in order across every run and never reused within a workspa
   numbers removed, labelled `Evidence (internal)` wherever it appears, and never sent
   anywhere by the plugin. No other stage asks for internal material, and the prototype
   still uses synthetic data.
+- And one at the start of a stage: the text of an issue from the team's tracker, handed
+  over by the PM or by the agent that started the stage (`intake.md`, "Starting from an
+  issue"). It is saved only under `.pm/intake/` with personal details removed, labelled
+  `PM-provided`, never counted as evidence, and never sent anywhere by the plugin. The
+  plugin does not sign in to a tracker to fetch it.
 - Prototypes are exercise artifacts. Do not copy source files or large code blocks
   from the source root into `outputs/`.
 

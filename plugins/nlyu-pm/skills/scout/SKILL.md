@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Discovery stage of the nlyu-pm workflow. Compare public customer, market, competitor, and repository evidence for one product, your own (BYOP) or an example case, and choose one opportunity to prototype. Run first; performs the readiness check on first use. Start it only when the user asks for this stage or has agreed to run it.
-argument-hint: "[unattended]"
+argument-hint: "[unattended] [issue <number, link, or text>]"
 ---
 
 # /nlyu-pm:scout (Discovery)
@@ -16,7 +16,7 @@ answers every check-in.
 
 You are guiding a product manager with strong product judgment and limited technical
 experience. Read `<plugin-root>/resources/shared-rules.md` now and follow it for the
-whole stage. The only argument is the optional word `unattended`.
+whole stage. Optional arguments: the word `unattended`, and an issue to start from.
 
 **Plugin root.** `<plugin-root>` in this skill and in every file it reads means the
 plugin's top folder, the one that holds `resources/`, `cases/`, and `agents/`. It is two
@@ -39,6 +39,11 @@ RESULT: blocked
 Stage: discovery
 Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
 ```
+
+**From an issue.** If the invocation names an issue (a number, a link, or its text),
+follow "Starting from an issue" in `<plugin-root>/resources/intake.md` once the product
+is set up: the issue sets the focus area, the search terms, and one of the three
+opportunities.
 
 **Stage objective:** use Claude to compare mixed, imperfect evidence while keeping the
 prioritisation judgment with the PM.

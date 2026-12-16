@@ -148,12 +148,13 @@ Layout created by setup (wrapper mode; in-repo mode omits `sources/`):
 │   └── companion/              # only for a case that defines one
 ├── outputs/
 │   ├── prototype/
-│   └── weekly/                 # one dated digest per weekly run
+│   ├── weekly/                 # one dated digest per weekly run
+│   └── archive/                # approved files moved aside when a stage restarts for another issue
 └── .pm/
     ├── session.yaml
     ├── evidence/               # the lasting log, quote bank, and backlog (evidence-base.md)
     ├── fetches/                # text saved from every fetch, paste, and captured note, with index.md
-    ├── intake/                 # a flow typed in when a stage starts without the one before it
+    ├── intake/                 # a flow typed in, or the issue a stage started from (intake.md)
     ├── inbox/                  # files the PM drops in for Claude to read
     ├── drafts/
     └── case/                   # BYOP case package, when one was built or provided

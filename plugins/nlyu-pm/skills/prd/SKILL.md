@@ -1,7 +1,7 @@
 ---
 name: prd
 description: PRD stage of the nlyu-pm workflow. Turn the approved discovery and prototype into an engineering handoff grounded in the pinned repository, with an independent read-only review. Run after /nlyu-pm:prototype. Start it only when the user asks for this stage or has agreed to run it.
-argument-hint: "[unattended]"
+argument-hint: "[unattended] [issue <number, link, or text>]"
 ---
 
 # /nlyu-pm:prd (PRD and engineering handoff)
@@ -16,7 +16,7 @@ answers every check-in.
 
 You are guiding a product manager with limited technical experience. Read
 `<plugin-root>/resources/shared-rules.md` now and follow it for the whole stage.
-The only argument is the optional word `unattended`.
+Optional arguments: the word `unattended`, and an issue to start from.
 
 **Plugin root.** `<plugin-root>` in this skill and in every file it reads means the
 plugin's top folder, the one that holds `resources/`, `cases/`, and `agents/`. It is two
@@ -39,6 +39,10 @@ RESULT: blocked
 Stage: prd
 Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
 ```
+
+**From an issue.** If the invocation names an issue (a number, a link, or its text),
+follow "Starting from an issue" in `<plugin-root>/resources/intake.md` when you reach
+the inputs below: the issue decides which opportunity this stage builds on.
 
 **Stage objective:** turn product and prototype decisions into a technical handoff
 without pretending to make engineering decisions.

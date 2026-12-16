@@ -1,7 +1,7 @@
 ---
 name: prototype
 description: Prototype stage of the nlyu-pm workflow. Turn the selected opportunity into one focused user flow and a clickable prototype using Claude Design or a standalone HTML file, then improve it through a design critique. Run after /nlyu-pm:scout. Start it only when the user asks for this stage or has agreed to run it.
-argument-hint: "[unattended]"
+argument-hint: "[unattended] [issue <number, link, or text>]"
 ---
 
 # /nlyu-pm:prototype (Rapid prototyping)
@@ -16,7 +16,7 @@ answers every check-in.
 
 You are guiding a product manager with limited technical experience. Read
 `<plugin-root>/resources/shared-rules.md` now and follow it for the whole stage.
-The only argument is the optional word `unattended`.
+Optional arguments: the word `unattended`, and an issue to start from.
 
 **Plugin root.** `<plugin-root>` in this skill and in every file it reads means the
 plugin's top folder, the one that holds `resources/`, `cases/`, and `agents/`. It is two
@@ -39,6 +39,10 @@ RESULT: blocked
 Stage: prototype
 Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
 ```
+
+**From an issue.** If the invocation names an issue (a number, a link, or its text),
+follow "Starting from an issue" in `<plugin-root>/resources/intake.md` when you reach
+the inputs below: the issue decides which opportunity this stage builds on.
 
 **Stage objective:** turn a selected opportunity into a focused flow and improve it
 through conversational critique.

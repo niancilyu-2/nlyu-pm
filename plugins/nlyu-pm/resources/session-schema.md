@@ -67,6 +67,7 @@ stages:
     selected_opportunity: OPP-002
     provisional: false           # true when saved under a time cut, or when the review's coverage floor was not met
     unattended: false            # true when the stage ran unattended and no PM has confirmed it (unattended.md); the same key under prototype and prd
+    issue: null                  # the tracker issue this stage started from, as given, e.g. "412" (intake.md); the same key under prototype and prd
     review: outputs/01-discovery-review.md
     fetches: .pm/fetches         # saved fetch text, one file per fetch, with index.md
     summary: "Discovery complete · 58 min · fetches 17/20 · searches 3/8 · items 24 · quotes 8/9 verified · gaps 1 · findings 3, blocking 1, all resolved · approved"
