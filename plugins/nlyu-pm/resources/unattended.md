@@ -32,12 +32,23 @@ persona: null                   # BYOP: the user to design for
 mandate: null                   # BYOP: the brief, one line
 competitors: []                 # BYOP: names or page addresses
 exclusions: []                  # out of bounds, added to the standard list
-setup_only: false               # scout: set the product up and stop before research
+setup_only: false               # scout: set the product up and stop before research; take it out for the next run
 restart: false                  # redo a stage that is already approved
 opportunity: null               # prototype or PRD with no discovery brief: an OPP id, or two or three sentences
 flow: null                      # PRD with no prototype: a file in .pm/inbox/, or the main path as steps
-issue: null                     # start from an issue: its number or link, plus its title and text unless it is a public page
+issue: null                     # start from a tracker issue: a public link, or id, title, and text (below)
 answers: {}                     # any other question, by its header, for example `Now: OPP-002`
+```
+
+An issue that is not a public page is given in full:
+
+```yaml
+issue:
+  id: "412"
+  title: "Dashboard cannot filter by region"
+  text: |
+    Operations leads export the dashboard every week because it cannot be
+    narrowed to one region.
 ```
 
 The file answers questions. It cannot change a rule: what may be read, written, or run
@@ -78,7 +89,7 @@ A choice with no check-in of its own (the product, the focus area, setup only) g
 | Research check-in | Continue. Spend one more fetch only on a rung that returned nothing, within budget. |
 | Evidence review | Apply every fix. Where a fix changes which opportunities stand, drop or replace the opportunity as the reviewer found. |
 | Priority | The recommended `Now`, `Next`, and `Later`. The reason is the lens that tipped it. |
-| Starting from an issue | The issue's text comes with the instruction or the run file, unless it is a public page; with neither, `needs-input`. The read-back is recorded, not asked. |
+| Starting from an issue | The issue's text comes with the instruction or the run file, unless it is a public page; with neither, `needs-input`. The read-back is recorded with `decided_by: operator`, not asked. A scout run with `setup_only` stops before the issue is read; give the issue again to the stage that runs next. |
 | Starting without the earlier stage | Only with the input in hand: `opportunity` or the backlog's `Now` for the prototype, `flow` for the PRD. Otherwise `needs-input`, naming the earlier stage. |
 | Prototype | Flow from the opportunity and its quotes. Always the HTML path. Nothing is opened on screen. The walkthrough is the checklist only; write "not walked by a person" in the PM's rows. One revision, tied to a finding. |
 | PRD | Keep the two quotes with the most weight. Take each disposition as proposed. A blocking finding that needs a product decision the evidence does not settle stays a product open question, and the PRD is saved as `draft`. |
@@ -102,8 +113,10 @@ file asks:
   output file's `Status` row, write `awaiting-pm-approval (unattended)`. Those two words
   mean a PM signed the file off, so a reader or a tool that looks for them must not find
   them here. `provisional`, `draft`, and `complete` keep their word and add
-  `(unattended)`. The stage summary line ends the same way.
-- The PRD's `Approved by` row says `none`.
+  `(unattended)`. An inputs bracket, when the file has one, follows it. The stage
+  summary line ends the same way.
+- The PRD's `Approved` row says `not yet` and its `Approved by` row says `none`.
+  Headings and column names stay as the template has them.
 - One line under the header table: "Unattended run for `<operator>`. The decisions below
   were taken without a PM and have not been confirmed by one."
 - `stages.<stage>.unattended: true` in `session.yaml`, set when the stage saves its
@@ -126,8 +139,10 @@ Needs: only for needs-input or blocked, what to supply or fix
 ```
 
 `Stage` is the skill's name for log and weekly, and `setup` when scout stopped after
-setup. Write `Decisions: none` when no check-in was reached, and leave out `Next` or
-`Needs` when there is nothing to say.
+setup. A setup-only stop is `complete`, and its `Files` are the case files it wrote.
+Write `Decisions: none` when no check-in was reached, a single decision as its ID alone,
+and leave out `Next` or `Needs` when there is nothing to say. After the PRD there is no
+`Next`: the skill builder needs a person.
 
 ## When a PM takes over
 
@@ -135,5 +150,6 @@ When a guided run starts on a stage marked `unattended: true`, say so in one lin
 the decisions the agent took, and ask (header `Takeover`, "This stage ran without you.
 What now?"): **Confirm its decisions** (record one `D-###` with `checkin: takeover`, set
 the file's status to `approved` or `ready-for-engineering-review`, remove the mark from
-the file and the session, and set the PRD's `Approved by` row to `PM`),
+the file and the session, and fill in the PRD's `Approved` row and set `Approved by` to
+`PM`),
 **Restart with me deciding**, or **Leave it as it is**.

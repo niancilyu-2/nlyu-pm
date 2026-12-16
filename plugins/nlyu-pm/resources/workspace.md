@@ -248,7 +248,8 @@ Ask the PM to keep the archive file; it is the only way to reproduce the snapsho
 
 Nothing is cloned. Record `method: in-place`, `root` (`.` or the absolute path),
 `pinned_sha` from `git rev-parse HEAD` (or `null` if the folder is not a git
-repository), and `dirty_at_start: true` if `git status --porcelain` printed anything. A
+repository), and `dirty_at_start: true` if the baseline command under "Source
+protection" printed anything; it leaves out the plugin's own folders. A
 dirty tree is allowed: Claude reads what is on disk and every citation names the commit
 plus the words "working tree has uncommitted changes". Do not ask the PM to commit or
 stash.

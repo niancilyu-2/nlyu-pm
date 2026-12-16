@@ -40,10 +40,10 @@ Stage: discovery
 Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
 ```
 
-**From an issue.** If the invocation names an issue (a number, a link, or its text),
-follow "Starting from an issue" in `<plugin-root>/resources/intake.md` once the product
-is set up: the issue sets the focus area, the search terms, and one of the three
-opportunities.
+**From an issue.** If the invocation names an issue (a number, a link, or its text), or
+an unattended run's answers file has `issue:`, follow "Starting from an issue" in
+`<plugin-root>/resources/intake.md` once the product is set up: the issue sets the focus
+area, the search terms, and one of the three opportunities.
 
 **Stage objective:** use Claude to compare mixed, imperfect evidence while keeping the
 prioritisation judgment with the PM.

@@ -100,8 +100,8 @@ different issue, or for none, they are not overwritten: move them to
 - **Constraints.** With no discovery brief there are no earlier `CON-###` to reopen; the
   PRD's first step records them fresh from the code, in the same format.
 - **Review.** The reviewer still runs. Its prompt names which inputs are PM-provided and
-  gives the paths that exist; it checks traceability against those and does not count the
-  missing stage as a finding.
+  gives the paths that exist, the saved issue included; it checks traceability against
+  those and does not count the missing stage as a finding.
 - **Status.** The PRD can still reach `ready-for-engineering-review`. Its status line
   adds the inputs in brackets, for example `ready-for-engineering-review (opportunity
   PM-provided, flow not prototyped)`.

@@ -70,9 +70,9 @@ OPP-002 · Now · Backup status at a glance
   skill may do alone is open a `Candidate`.
 - **Origin** says where the opportunity came from: `discovery brief rev n`, `log`,
   `weekly <week>`, `issue <id>` (a tracker issue a stage started from), or `PM-provided`
-  (typed by the PM at an intake, `intake.md`). An
-  opportunity whose origin is `PM-provided` and whose `Signals` line is empty carries the
-  evidence line `Evidence: none logged · PM-provided statement`; never invent a count.
+  (typed by the PM at an intake, `intake.md`). An opportunity whose origin is
+  `PM-provided` or `issue <id>` and whose `Signals` line is empty carries the evidence
+  line `Evidence: none logged · PM-provided statement`; never invent a count.
 - **Evidence line** is recomputed from the `Signals` line every time a signal is attached:
   the count, the distinct source types, the strongest weight, the counter-evidence entry
   (a `SIG-###`, `looked (F-###), none`, or `not yet looked`), and the constraints.

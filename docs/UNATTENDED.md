@@ -67,12 +67,23 @@ persona: null                   # your own product: the user to design for
 mandate: null                   # your own product: the brief, one line
 competitors: []                 # your own product: names or page addresses
 exclusions: []                  # anything out of bounds
-setup_only: false               # scout: set the product up and stop before research
+setup_only: false               # scout: set the product up and stop before research; take it out for the next run
 restart: false                  # redo a stage that is already approved
 opportunity: null               # prototype or PRD with no discovery brief
 flow: null                      # PRD with no prototype
-issue: null                     # start from a tracker issue: its number or link, with its title and text
+issue: null                     # start from a tracker issue: a public link, or id, title, and text (below)
 answers: {}                     # any other question, by its header, for example `Now: OPP-002`
+```
+
+An issue that is not a public page is given in full:
+
+```yaml
+issue:
+  id: "412"
+  title: "Dashboard cannot filter by region"
+  text: |
+    Operations leads export the dashboard every week because it cannot be
+    narrowed to one region.
 ```
 
 In an empty folder `product` is required. Inside a repository, that repository is the

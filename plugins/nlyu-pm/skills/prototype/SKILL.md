@@ -40,9 +40,10 @@ Stage: prototype
 Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
 ```
 
-**From an issue.** If the invocation names an issue (a number, a link, or its text),
-follow "Starting from an issue" in `<plugin-root>/resources/intake.md` when you reach
-the inputs below: the issue decides which opportunity this stage builds on.
+**From an issue.** If the invocation names an issue (a number, a link, or its text), or
+an unattended run's answers file has `issue:`, follow "Starting from an issue" in
+`<plugin-root>/resources/intake.md` when you reach the inputs below: the issue decides
+which opportunity this stage builds on.
 
 **Stage objective:** turn a selected opportunity into a focused flow and improve it
 through conversational critique.
