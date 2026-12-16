@@ -61,7 +61,7 @@ standalone HTML file. The docs use the Claude Code names.
 - [Using it](#using-it)
   - [Your own project or repo (BYOP)](#your-own-project-or-repo-byop)
   - [Example cases to try it on](#example-cases-to-try-it-on)
-  - [Running it from an agent pipeline](#running-it-from-an-agent-pipeline)
+  - [Working with agents and other tools](#working-with-agents-and-other-tools)
   - [Guardrails and limits](#guardrails-and-limits)
 - [Reference](#reference)
   - [Documentation](#documentation)
@@ -100,7 +100,8 @@ Execution
   revision.
 - **Feasibility validation.** Constraints from the code with line references, and open
   questions for engineering.
-- **Delivery PRD.** Requirements and acceptance criteria that trace back to the evidence.
+- **Delivery PRD.** Requirements and acceptance criteria that trace back to the evidence,
+  with the files each requirement touches.
 
 Not covered: vision and strategy, experiments with real users, and execution. The
 research is a scan of public sources, not customer validation, and the PRD is ready for
@@ -108,20 +109,22 @@ engineering review, not ready to build.
 
 ### What it does
 
-Six skills. Each runs only when you ask for it: you type it, or an agent starts it after you agree.
+Six skills. Each runs only when you ask for it: you type it, or an agent starts it after
+you agree.
 
 | Skill | What it does | You leave with |
 |---|---|---|
 | [`/nlyu-pm:scout`](docs/skills/scout.md) | Researches public sources and the code, drafts three opportunities, has an independent reviewer check the evidence, and you choose one | A discovery brief |
 | [`/nlyu-pm:prototype`](docs/skills/prototype.md) | Builds one clickable flow, critiques it with you, and revises it once | A prototype and its notes |
-| [`/nlyu-pm:prd`](docs/skills/prd.md) | Writes a PRD grounded in the code, checked by an independent reviewer | A PRD and its review |
+| [`/nlyu-pm:prd`](docs/skills/prd.md) | Writes a PRD grounded in the code, checked by an independent reviewer | A PRD engineering can split into issues, and its review |
 | [`/nlyu-pm:log`](docs/skills/log.md) | Files a call note, support thread, review, or link as evidence in about two minutes | An evidence base that grows |
 | [`/nlyu-pm:weekly`](docs/skills/weekly.md) | Shows what changed this week and drafts a stakeholder update | A dated digest |
 | [`/nlyu-pm:create-skill`](docs/skills/create-skill.md) | Turns one of your own PM practices into a reusable skill | Your own skill |
 
 Scout, prototype, and PRD build on each other, but you can start at any of them. When an
 earlier stage has not run, the skill asks for what it needs in a short intake and says so
-in the file it writes. Log and weekly keep the evidence current between cycles.
+in the file it writes. Each of the three can also start from an issue in your tracker.
+Log and weekly keep the evidence current between cycles.
 
 ```mermaid
 flowchart LR
@@ -174,7 +177,8 @@ New to this? [docs/SETUP.md](docs/SETUP.md) walks through the install step by st
 3. Run scout, prototype, and PRD in order, each in a new session in the same folder.
 4. After that, use `/nlyu-pm:log` whenever you hear something worth keeping and
    `/nlyu-pm:weekly` about once a week. For a small change, go straight to
-   `/nlyu-pm:prototype` or `/nlyu-pm:prd`.
+   `/nlyu-pm:prototype` or `/nlyu-pm:prd`, or start from a tracker issue:
+   `/nlyu-pm:prd issue 412`.
 
 [docs/TEST-WALKTHROUGH.md](docs/TEST-WALKTHROUGH.md) shows each stage and what to expect.
 
@@ -218,7 +222,7 @@ Each case has three focus areas, listed in
 [docs/TEST-WALKTHROUGH.md](docs/TEST-WALKTHROUGH.md). Only the folders a focus area needs
 are downloaded. ERPNext is larger and downloads two repositories.
 
-### Running it from an agent pipeline
+### Working with agents and other tools
 
 Every stage has two ways to run. Guided is the default: you answer each check-in.
 Add the word `unattended` and the stage asks nothing, for example:
@@ -233,7 +237,7 @@ confirms it. Sources behind a sign-in stay off, and the evidence floor and both
 reviewers still apply. [docs/UNATTENDED.md](docs/UNATTENDED.md) has the commands for
 Claude Code, Codex, and worker agents, and the answers file.
 
-Three more things help when another tool drives the plugin:
+Three more things help when an agent or another tool works with the plugin:
 
 - **An agent can start a stage for you.** It asks first, starts the skill on your yes,
   and you still answer every check-in.
@@ -251,6 +255,8 @@ status words, and the PRD's tables.
   the conversation.
 - Notes from inside your company are accepted only in `/nlyu-pm:log`, as an excerpt you
   choose to paste. They stay on your computer with personal details removed.
+- An issue you start a stage from is saved the same way and counts as a request, not as
+  evidence. The plugin never signs in to your tracker.
 - Every claim is labelled `Evidence`, `Inference`, `Assumption`, or `Constraint`.
 - No scores, estimates, story points, delivery dates, or costs.
 - The research is a public scan, not customer validation. The prototype walkthrough is a
