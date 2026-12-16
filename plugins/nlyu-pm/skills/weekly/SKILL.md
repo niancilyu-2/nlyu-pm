@@ -24,6 +24,15 @@ word `unattended`, read `<plugin-root>/resources/unattended.md` now and follow i
 whole stage: no question is asked, and every decision is recorded as taken without a PM.
 Otherwise the run is guided, as described below.
 
+In an unattended run, if a file under `<plugin-root>` cannot be read (a headless run has
+to allow the read tools outside the workspace), stop at once and reply with only this:
+
+```text
+RESULT: blocked
+Stage: weekly
+Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
+```
+
 **Stage objective:** keep the backlog tied to current evidence, so the next decision
 starts from what is true this week, not from the last research pass.
 

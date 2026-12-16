@@ -22,6 +22,15 @@ Resolve it once to an absolute path and use that wherever `<plugin-root>` appear
 `<plugin-root>/resources/unattended.md` and follow its Log row: file the rest of the
 text and ask nothing. Otherwise the run is guided.
 
+In an unattended run, if a file under `<plugin-root>` cannot be read (a headless run has
+to allow the read tools outside the workspace), stop at once and reply with only this:
+
+```text
+RESULT: blocked
+Stage: log
+Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
+```
+
 **Stage objective:** keep evidence arriving between research passes, in the PM's own
 working rhythm, without turning each note into a meeting.
 
