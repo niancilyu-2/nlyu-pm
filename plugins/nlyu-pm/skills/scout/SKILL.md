@@ -1,11 +1,18 @@
 ---
 name: scout
-description: Discovery stage of the nlyu-pm workflow. Compare public customer, market, competitor, and repository evidence for one product, your own (BYOP) or an example case, and choose one opportunity to prototype. Run first; performs the readiness check on first use.
-disable-model-invocation: true
+description: Discovery stage of the nlyu-pm workflow. Compare public customer, market, competitor, and repository evidence for one product, your own (BYOP) or an example case, and choose one opportunity to prototype. Run first; performs the readiness check on first use. Start it only when the user asks for this stage or has agreed to run it.
 argument-hint: "[unattended]"
 ---
 
 # /nlyu-pm:scout (Discovery)
+
+**Starting.** A person starts this stage: by typing the command, or by telling an agent
+to run it. An agent may start it only after the person agreed to this stage in this
+conversation, or when the instruction the agent was given asks for it (an unattended
+run says so with the word `unattended`). If you are reading this on your own
+initiative, with neither, stop here: say in one line what the stage does and ask
+whether to run it. Agreeing to start is not agreeing to what follows; the person still
+answers every check-in.
 
 You are guiding a product manager with strong product judgment and limited technical
 experience. Read `<plugin-root>/resources/shared-rules.md` now and follow it for the

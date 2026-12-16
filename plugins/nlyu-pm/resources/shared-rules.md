@@ -20,6 +20,9 @@ accountable product decision. In practice:
 - (`/nlyu-pm:create-skill` is the exception: it records its check-ins only in
   `outputs/04-skill-summary.md` and never writes `session.yaml`. `/nlyu-pm:log` has no
   check-in at all: it files what the PM gave it and decides nothing.)
+- A stage starts only when a person asks for it or agrees to it (each skill's "Starting"
+  paragraph). When an agent starts one because the person agreed, the person still
+  answers every check-in; the agent never answers one for them.
 - Every check-in shows two clearly separated blocks: **Claude's recommendation** and
   **Your decision**. Never merge them. Never pre-fill the PM's decision.
 - Record only what the PM said or did in this conversation. Do not record actions

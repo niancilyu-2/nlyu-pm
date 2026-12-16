@@ -4,4 +4,4 @@ interface:
   short_description: "See what changed this week and what it means for the backlog"
 
 policy:
-  allow_implicit_invocation: false   # same effect as disable-model-invocation: true
+  allow_implicit_invocation: true   # an agent may start it once the person agrees; see "Starting" in SKILL.md

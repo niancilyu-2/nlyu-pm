@@ -19,7 +19,9 @@ In Codex the same commands are `$scout`, `$prototype`, `$prd`, `$log`, `$weekly`
 | `/nlyu-pm:weekly` | Shows what changed this week and drafts a stakeholder update |
 | `/nlyu-pm:create-skill` | Turns one of your own PM practices into a reusable skill |
 
-Each command waits for your decisions. For an agent pipeline, add the word `unattended`
+Each command waits for your decisions. An agent you are working with may start one, but
+only after you agree to that stage, and you still answer every question. For an agent
+pipeline, add the word `unattended`
 (not to `create-skill`): the stage asks nothing, decides from answers given in advance or
 its own recommendation, and marks every file as decided without a PM. Sources behind a
 sign-in are never read that way.

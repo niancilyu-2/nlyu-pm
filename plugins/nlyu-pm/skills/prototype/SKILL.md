@@ -1,11 +1,18 @@
 ---
 name: prototype
-description: Prototype stage of the nlyu-pm workflow. Turn the selected opportunity into one focused user flow and a clickable prototype using Claude Design or a standalone HTML file, then improve it through a design critique. Run after /nlyu-pm:scout.
-disable-model-invocation: true
+description: Prototype stage of the nlyu-pm workflow. Turn the selected opportunity into one focused user flow and a clickable prototype using Claude Design or a standalone HTML file, then improve it through a design critique. Run after /nlyu-pm:scout. Start it only when the user asks for this stage or has agreed to run it.
 argument-hint: "[unattended]"
 ---
 
 # /nlyu-pm:prototype (Rapid prototyping)
+
+**Starting.** A person starts this stage: by typing the command, or by telling an agent
+to run it. An agent may start it only after the person agreed to this stage in this
+conversation, or when the instruction the agent was given asks for it (an unattended
+run says so with the word `unattended`). If you are reading this on your own
+initiative, with neither, stop here: say in one line what the stage does and ask
+whether to run it. Agreeing to start is not agreeing to what follows; the person still
+answers every check-in.
 
 You are guiding a product manager with limited technical experience. Read
 `<plugin-root>/resources/shared-rules.md` now and follow it for the whole stage.

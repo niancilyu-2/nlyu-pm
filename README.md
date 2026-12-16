@@ -108,7 +108,7 @@ engineering review, not ready to build.
 
 ### What it does
 
-Six skills. Each runs only when you type it.
+Six skills. Each runs only when you ask for it: you type it, or an agent starts it after you agree.
 
 | Skill | What it does | You leave with |
 |---|---|---|

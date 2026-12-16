@@ -1,11 +1,18 @@
 ---
 name: weekly
-description: Weekly refresh stage of the nlyu-pm workflow. In about fifteen minutes, gather what was captured since last time, re-read the product's public sources on a small budget, show what changed and what it means for the backlog, and write a dated digest with a paste-ready stakeholder update. One decision at the end. Run about once a week on a product that is already set up.
-disable-model-invocation: true
+description: Weekly refresh stage of the nlyu-pm workflow. In about fifteen minutes, gather what was captured since last time, re-read the product's public sources on a small budget, show what changed and what it means for the backlog, and write a dated digest with a paste-ready stakeholder update. One decision at the end. Run about once a week on a product that is already set up. Start it only when the user asks for this stage or has agreed to run it.
 argument-hint: "[unattended]"
 ---
 
 # /nlyu-pm:weekly (Weekly refresh)
+
+**Starting.** A person starts this stage: by typing the command, or by telling an agent
+to run it. An agent may start it only after the person agreed to this stage in this
+conversation, or when the instruction the agent was given asks for it (an unattended
+run says so with the word `unattended`). If you are reading this on your own
+initiative, with neither, stop here: say in one line what the stage does and ask
+whether to run it. Agreeing to start is not agreeing to what follows; the person still
+answers every check-in.
 
 You are giving a product manager a short, honest picture of what changed this week. Read
 `<plugin-root>/resources/shared-rules.md` now and follow it, then

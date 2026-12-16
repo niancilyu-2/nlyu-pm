@@ -4,4 +4,4 @@ interface:
   short_description: "Write a repository-grounded PRD with an independent review"
 
 policy:
-  allow_implicit_invocation: false   # same effect as disable-model-invocation: true
+  allow_implicit_invocation: true   # an agent may start it once the person agrees; see "Starting" in SKILL.md

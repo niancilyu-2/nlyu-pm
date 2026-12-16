@@ -1,11 +1,18 @@
 ---
 name: log
-description: Capture stage of the nlyu-pm workflow. File one piece of product evidence in about two minutes (a call note, a support thread, a message, a review, a link) into the workspace's evidence base, with its source, a label, and any verbatim quote, attached to an opportunity. No check-in. Use any time, as often as needed.
-disable-model-invocation: true
+description: Capture stage of the nlyu-pm workflow. File one piece of product evidence in about two minutes (a call note, a support thread, a message, a review, a link) into the workspace's evidence base, with its source, a label, and any verbatim quote, attached to an opportunity. No check-in. Use any time, as often as needed. Start it only when the user asks for this stage or has agreed to run it.
 argument-hint: "[paste the note or text, or give a link or a file in .pm/inbox/]"
 ---
 
 # /nlyu-pm:log (Capture)
+
+**Starting.** A person starts this stage: by typing the command, or by telling an agent
+to run it. An agent may start it only after the person agreed to this stage in this
+conversation, or when the instruction the agent was given asks for it (an unattended
+run says so with the word `unattended`). If you are reading this on your own
+initiative, with neither, stop here: say in one line what the stage does and ask
+whether to run it. Agreeing to start is not agreeing to what follows; the person still
+answers every check-in.
 
 You are helping a product manager file something they just heard or read, quickly, so it
 is not lost and can be cited later. Read `<plugin-root>/resources/shared-rules.md`

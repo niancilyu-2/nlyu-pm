@@ -46,12 +46,13 @@ does not run unattended.
 codex exec '$scout unattended'
 ```
 
-**A worker agent in a swarm.** The skills are not offered to agents on their own
-initiative, on purpose, so point the worker at the file: "Read
+**A worker agent in a swarm.** Tell the worker to run the stage unattended, for example
+"run `/nlyu-pm:scout unattended` in `<workspace folder>`". It starts the skill itself. On
+a host without skills, point it at the file: "Read
 `plugins/nlyu-pm/skills/scout/SKILL.md` in a clone of this repository and follow it,
-unattended, in `<workspace folder>`." Run each stage as a top-level agent where you can.
-A worker that cannot start its own subagent runs the evidence review itself, and the
-review file then says "same session (not independent)".
+unattended". Run each stage as a top-level agent where you can. A worker that cannot
+start its own subagent runs the evidence review itself, and the review file then says
+"same session (not independent)".
 
 ## Answer questions in advance
 

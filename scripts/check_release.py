@@ -77,15 +77,17 @@ for skill in skills:
     front = front.group(1) if front else ""
     if not re.search(rf"^name: {re.escape(skill)}$", front, re.M):
         fail(f"{rel}/SKILL.md: frontmatter name is not '{skill}'")
-    if not re.search(r"^disable-model-invocation: true$", front, re.M):
-        fail(f"{rel}/SKILL.md: missing 'disable-model-invocation: true' (Claude Code manual-only)")
+    if re.search(r"^disable-model-invocation: true$", front, re.M):
+        fail(f"{rel}/SKILL.md: sets 'disable-model-invocation: true'; an agent must be able to start a stage once the person agrees")
+    if "**Starting.**" not in text:
+        fail(f"{rel}/SKILL.md: missing the 'Starting' paragraph (who may start the stage)")
     if "**Plugin root.**" not in text or "${CLAUDE_PLUGIN_ROOT}" not in text:
         fail(f"{rel}/SKILL.md: missing the 'Plugin root' paragraph that resolves <plugin-root>")
     if text.count("${CLAUDE_PLUGIN_ROOT}") > 1:
         fail(f"{rel}/SKILL.md: uses ${{CLAUDE_PLUGIN_ROOT}} outside the 'Plugin root' paragraph; write <plugin-root>")
     policy = folder / "agents" / "openai.yaml"
-    if not policy.is_file() or not re.search(r"^\s+allow_implicit_invocation:\s*false\b", read(policy), re.M):
-        fail(f"{rel}/agents/openai.yaml: missing or lacks 'allow_implicit_invocation: false' (Codex manual-only)")
+    if not policy.is_file() or not re.search(r"^\s+allow_implicit_invocation:\s*true\b", read(policy), re.M):
+        fail(f"{rel}/agents/openai.yaml: missing or lacks 'allow_implicit_invocation: true' (Codex: an agent may start the stage)")
     if f"`/nlyu-pm:{skill}`" not in host_section or f"`${skill}`" not in host_section:
         fail(f"shared-rules.md section 11: host table does not list /nlyu-pm:{skill} and ${skill}")
     if "**Run mode.**" not in text or "unattended" not in text:
