@@ -21,12 +21,24 @@ claude plugin install nlyu-pm --marketplace niancilyu-2/nlyu-pm
 ```
 
 ```bash
-claude -p "/nlyu-pm:scout unattended" --permission-mode acceptEdits --allowedTools "WebFetch" "WebSearch" "Agent" "Bash(git *)" "Bash(date *)" "Bash(touch *)" "Bash(find *)"
+claude -p "/nlyu-pm:scout unattended" --permission-mode acceptEdits --allowedTools "Read" "Glob" "Grep" "WebFetch" "WebSearch" "Agent" "Bash(git *)" "Bash(date *)" "Bash(touch *)" "Bash(find *)"
 ```
 
-Then `/nlyu-pm:prototype unattended` and `/nlyu-pm:prd unattended` the same way. The
-tool list is a starting point; nobody is there to approve a prompt, so allow what your
-own policy accepts.
+Then `/nlyu-pm:prototype unattended` and `/nlyu-pm:prd unattended` the same way.
+
+Nobody is there to approve a prompt, so the list has to cover what the stage does:
+
+- **Required: `Read`, `Glob`, `Grep`.** The stage reads its own rule files from the
+  plugin's install folder, which is outside your workspace. Without these it stops at
+  the first step with `RESULT: blocked`.
+- **Required: `WebFetch`, the four `Bash` entries, and file edits** (`acceptEdits`).
+  They cover the research, `git`, and writing under `outputs/` and `.pm/`.
+- **Recommended: `WebSearch` and `Agent`.** Without search, research uses fetch alone.
+  Without `Agent`, the stage runs the review itself and the review file says so.
+- **Optional: `"Bash(curl *)"`.** Only for a setup with no web fetch tool.
+
+Write access to `.claude/` is not needed. Only the skill builder writes there, and it
+does not run unattended.
 
 **Codex.**
 

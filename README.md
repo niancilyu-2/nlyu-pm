@@ -12,7 +12,7 @@
 ║   6 skills · 2 adversarial reviewer agents · 5 example cases or BYOR              ║
 ║   Claude desktop app (Code tab) · Claude Code CLI · OpenAI Codex                  ║
 ║                                                                                   ║
-║   v0.12.0 · December 13, 2026 · MIT · Claude plugin directory: pending            ║
+║   v0.12.1 · December 15, 2026 · MIT · Claude plugin directory: pending            ║
 ║                                                                                   ║
 ╚═══════════════════════════════════════════════════════════════════════════════════╝
 ```

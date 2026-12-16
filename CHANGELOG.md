@@ -5,6 +5,16 @@ All notable changes to the `nlyu-pm` plugin are recorded here. Bump `version` in
 `.claude-plugin/marketplace.json` whenever a changed build is distributed, otherwise existing installs will not refresh.
 Update the version line in the README banner at the same time.
 
+## 0.12.1 (2026-12-15)
+
+- `docs/UNATTENDED.md`: the headless command now allows `Read`, `Glob`, and `Grep`.
+  Without them the stage could not read its own rule files from the plugin's install
+  folder and stopped. The doc says which tools are required, recommended, and optional.
+- When an unattended stage cannot read the plugin folder, it now ends with
+  `RESULT: blocked` and what to allow, in place of stopping without a result.
+- An unattended readiness check no longer creates the project skills folder, so write
+  access to `.claude/` is not needed.
+
 ## 0.12.0 (2026-12-13)
 
 - Unattended runs, for agent pipelines. Add the word `unattended` to scout, prototype,

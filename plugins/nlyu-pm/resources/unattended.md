@@ -69,7 +69,7 @@ A choice with no check-in of its own (the product, the focus area, setup only) g
 | Point | Unattended |
 |---|---|
 | Workspace | An empty folder, or the top folder of a repository, which is then the product. Any other folder is `blocked`; the workspace check needs a person. |
-| Readiness | No browser test (no test file is written or opened) and no Claude Design question: record `browser_test: skipped` and `design: unavailable`. Then go straight on into the stage. With `setup_only`, stop where scout's Step 4 says "Set up only", with the product, the focus area, and the code in place. |
+| Readiness | No browser test (no test file is written or opened) and no Claude Design question: record `browser_test: skipped` and `design: unavailable`. Do not create `<skills-dir>`; only the skill builder uses it. Then go straight on into the stage. With `setup_only`, stop where scout's Step 4 says "Set up only", with the product, the focus area, and the code in place. |
 | Resume or restart | Resume a stage that is in progress. Restart one that is stale. Leave one that is approved alone and report `complete`, unless `restart: true`. |
 | Product | From the operator. In an empty folder with none given: `needs-input`. |
 | Focus area | From the operator. Otherwise pick one of the case's focus areas (for BYOP, one of the feature areas in the README), say why in one line, and label the choice `Assumption`. |
