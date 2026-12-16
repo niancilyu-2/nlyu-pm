@@ -5,7 +5,7 @@ All notable changes to the `nlyu-pm` plugin are recorded here. Bump `version` in
 `plugins/nlyu-pm/contract.json`, and `.claude-plugin/marketplace.json` whenever a changed build is distributed, otherwise existing installs will not refresh.
 Update the version line in the README banner at the same time.
 
-## 0.13.0 (2026-12-15)
+## 0.13.0 (2026-12-16)
 
 For tools and agent systems that build on the plugin.
 
