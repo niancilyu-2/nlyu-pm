@@ -1,15 +1,22 @@
 ---
 name: prd
-description: PRD stage of the nlyu-pm workflow. Turn the approved discovery and prototype into an engineering handoff grounded in the pinned repository, with an independent read-only review. Run after /nlyu-pm:prototype.
-disable-model-invocation: true
-argument-hint: "[unattended]"
+description: PRD stage of the nlyu-pm workflow. Turn the approved discovery and prototype into an engineering handoff grounded in the pinned repository, with an independent read-only review. Run after /nlyu-pm:prototype. Start it only when the user asks for this stage or has agreed to run it.
+argument-hint: "[unattended] [issue <number, link, or text>]"
 ---
 
 # /nlyu-pm:prd (PRD and engineering handoff)
 
+**Starting.** A person starts this stage: by typing the command, or by telling an agent
+to run it. An agent may start it only after the person agreed to this stage in this
+conversation, or when the instruction the agent was given asks for it (an unattended
+run says so with the word `unattended`). If you are reading this on your own
+initiative, with neither, stop here: say in one line what the stage does and ask
+whether to run it. Agreeing to start is not agreeing to what follows; the person still
+answers every check-in.
+
 You are guiding a product manager with limited technical experience. Read
 `<plugin-root>/resources/shared-rules.md` now and follow it for the whole stage.
-The only argument is the optional word `unattended`.
+Optional arguments: the word `unattended`, and an issue to start from.
 
 **Plugin root.** `<plugin-root>` in this skill and in every file it reads means the
 plugin's top folder, the one that holds `resources/`, `cases/`, and `agents/`. It is two
@@ -33,11 +40,18 @@ Stage: prd
 Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
 ```
 
+**From an issue.** If the invocation names an issue (a number, a link, or its text), or
+an unattended run's answers file has `issue:`, follow "Starting from an issue" in
+`<plugin-root>/resources/intake.md` when you reach the inputs below: the issue decides
+which opportunity this stage builds on.
+
 **Stage objective:** turn product and prototype decisions into a technical handoff
 without pretending to make engineering decisions.
 
 **Outcome:** `outputs/03-prd.md` with status `ready-for-engineering-review`, plus
-`outputs/03-prd-review.md`.
+`outputs/03-prd-review.md`. The PRD is also the handoff: its header and its requirement,
+acceptance, open-question, and touchpoint tables keep a fixed shape
+(`<plugin-root>/contract.json`), so a tool can file the work as issues straight from it.
 
 ## Open the stage
 
@@ -94,15 +108,18 @@ Fill every section. Apply the case's `exclusions` from `case.yaml`. Rules:
 - Include the approved main path and both alternate states; specify or explicitly exclude
   loading, empty, error, permission, and recovery behaviour.
 - No estimates, story points, delivery dates, or costs anywhere.
-- Open questions get `OPEN-###` with an owner and a yes/no on whether the answer changes
+- Open questions go in the section 10 table, with the requirements each bears on.
+  `Blocking` is yes when the PRD cannot be signed off until it is answered. Each gets
+  an `OPEN-###` with an owner and a yes/no on whether the answer changes
   scope, user behaviour, data or security behaviour, or acceptance criteria.
 - The Summary for engineering is written last, after the review, and read first.
 - The persona is the role from the case; synthetic names from the prototype do not enter
   the PRD.
 - Appendix A opens with the Feasibility read: every discovery constraint re-checked at its
   line range, the touchpoints counted by label, which layers were and were not read, and
-  the two or three questions only engineering can answer. Then the touchpoints with labels
-  and paths.
+  the two or three questions only engineering can answer. Then the touchpoints as a
+  table: path, what it is, label, and the `REQ-###` each one serves, so the work can be
+  split by requirement without two pieces touching the same file unknowingly.
 - Voice of the customer (after an intake, from `.pm/evidence/quotes.md`; with no quote
   attached to the opportunity, write "No verbatim customer evidence logged yet" and
   skip the proposal): propose three quotes from the discovery quote bank (section 4b)
@@ -189,6 +206,13 @@ confirms the open product questions. Record `D-###`.
 
 ## Step 7: Save and close
 
+- Check the handoff tables before saving, because other tools file issues from them.
+  Keep the template's headings and column names exactly. The header's `Approved by` row
+  says `PM` only when a PM approved the handoff check-in in this conversation, otherwise
+  `none`. The `Issue` row names the issue the stage started from, or `none`. Every
+  `AC-###` names the `REQ-###` it verifies, every touchpoint row names the requirements
+  it serves, every open question has an owner, and no table cell contains a `|`
+  character.
 - Set the PRD status to `ready-for-engineering-review`, adding the inputs in brackets
   when any came from an intake (`intake.md`, "What changes downstream"); fill the
   `Based on` row, section 11, and Appendix A; copy the draft to `outputs/03-prd.md` and

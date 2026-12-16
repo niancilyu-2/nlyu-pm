@@ -12,7 +12,7 @@
 ║   6 skills · 2 adversarial reviewer agents · 5 example cases or BYOR              ║
 ║   Claude desktop app (Code tab) · Claude Code CLI · OpenAI Codex                  ║
 ║                                                                                   ║
-║   v0.12.1 · December 15, 2026 · MIT · Claude plugin directory: pending            ║
+║   v0.13.0 · December 16, 2026 · MIT · Claude plugin directory: pending            ║
 ║                                                                                   ║
 ╚═══════════════════════════════════════════════════════════════════════════════════╝
 ```
@@ -108,7 +108,7 @@ engineering review, not ready to build.
 
 ### What it does
 
-Six skills. Each runs only when you type it.
+Six skills. Each runs only when you ask for it: you type it, or an agent starts it after you agree.
 
 | Skill | What it does | You leave with |
 |---|---|---|
@@ -228,10 +228,22 @@ Add the word `unattended` and the stage asks nothing, for example:
 ```
 
 It takes each decision from answers given in advance or from its own recommendation,
-records which, and marks every file `(unattended)` until a PM confirms it. Sources behind
-a sign-in stay off, and the evidence floor and both reviewers still apply.
-[docs/UNATTENDED.md](docs/UNATTENDED.md) has the commands for Claude Code, Codex, and
-worker agents, and the answers file.
+records which, and saves every file as `awaiting-pm-approval (unattended)` until a PM
+confirms it. Sources behind a sign-in stay off, and the evidence floor and both
+reviewers still apply. [docs/UNATTENDED.md](docs/UNATTENDED.md) has the commands for
+Claude Code, Codex, and worker agents, and the answers file.
+
+Three more things help when another tool drives the plugin:
+
+- **An agent can start a stage for you.** It asks first, starts the skill on your yes,
+  and you still answer every check-in.
+- **A stage can start from an issue.** `/nlyu-pm:prd issue 412`, with the issue's text,
+  turns a tracker issue into the opportunity the stage works on.
+- **The PRD is the handoff.** Its requirement, acceptance, open-question, and touchpoint
+  tables keep a fixed shape, so a tool can file the work as issues straight from it.
+
+[docs/CONTRACT.md](docs/CONTRACT.md) lists what such a tool can rely on: file names,
+status words, and the PRD's tables.
 
 ### Guardrails and limits
 
@@ -256,6 +268,7 @@ worker agents, and the answers file.
 | [docs/SETUP.md](docs/SETUP.md) | Install steps for the Claude desktop app, Claude Code in a terminal, and Codex |
 | [docs/TEST-WALKTHROUGH.md](docs/TEST-WALKTHROUGH.md) | Every stage and every example case, step by step |
 | [docs/UNATTENDED.md](docs/UNATTENDED.md) | Running the stages from an agent pipeline, with no person answering |
+| [docs/CONTRACT.md](docs/CONTRACT.md) | For tools that build on the plugin: what stays stable, and how to read the PRD |
 
 ### Repository layout
 
@@ -266,19 +279,20 @@ nlyu-pm/
 ├── plugins/nlyu-pm/
 │   ├── .claude-plugin/plugin.json       Claude Code manifest
 │   ├── plugin.json                      Codex manifest
+│   ├── contract.json                    what other tools can rely on
 │   ├── skills/                          scout, prototype, prd, log, weekly, create-skill
 │   ├── agents/                          the two read-only reviewers
 │   ├── cases/                           the five example cases
 │   └── resources/                       shared rules, guides, and templates
 ├── docs/
-├── scripts/check_release.py              version and per-skill consistency checks
+├── scripts/check_release.py              version, per-skill, and contract checks
 ├── .github/workflows/check.yml           runs the checks on every pull request
 ├── CHANGELOG.md
 └── README.md
 ```
 
-When you publish a changed build, bump `version` in both `plugin.json` files and in
-`.claude-plugin/marketplace.json`, and update the banner above. To develop locally:
+When you publish a changed build, bump `version` in both `plugin.json` files, in
+`.claude-plugin/marketplace.json`, and in `contract.json`, and update the banner above. To develop locally:
 
 ```bash
 python3 scripts/check_release.py

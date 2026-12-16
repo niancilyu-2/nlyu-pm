@@ -15,6 +15,9 @@ A product that is set up. With an approved discovery brief, the prototype builds
 opportunity you chose. Without one, Claude asks you to pick an opportunity from your
 backlog or describe one in a few sentences, and the notes say it was typed in.
 
+You can also start from an issue in your tracker: `/nlyu-pm:prototype issue 412`, with the
+issue's text. The issue becomes the opportunity this stage works on.
+
 ## How a run goes
 
 1. **Confirm the flow.** Claude shows the quotes behind the opportunity and asks for one

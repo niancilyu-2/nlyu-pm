@@ -1,9 +1,32 @@
 # Changelog
 
 All notable changes to the `nlyu-pm` plugin are recorded here. Bump `version` in
-`plugins/nlyu-pm/.claude-plugin/plugin.json`, `plugins/nlyu-pm/plugin.json`, and
-`.claude-plugin/marketplace.json` whenever a changed build is distributed, otherwise existing installs will not refresh.
+`plugins/nlyu-pm/.claude-plugin/plugin.json`, `plugins/nlyu-pm/plugin.json`,
+`plugins/nlyu-pm/contract.json`, and `.claude-plugin/marketplace.json` whenever a changed build is distributed, otherwise existing installs will not refresh.
 Update the version line in the README banner at the same time.
+
+## 0.13.0 (2026-12-16)
+
+For tools and agent systems that build on the plugin.
+
+- The PRD is its own handoff. Its header gains `Approved by` and `Issue` rows, open
+  questions become a table with an owner and the requirements they bear on, and
+  Appendix A lists code touchpoints as a table that names the requirements each one
+  serves. A tool can split the work into issues straight from the file.
+- A published contract: `plugins/nlyu-pm/contract.json` and `docs/CONTRACT.md` list the
+  skill names, file names, status words, ID prefixes, and PRD tables other tools can
+  rely on. The release check compares the contract with the skills and templates.
+- **Changed:** an unattended run now writes `awaiting-pm-approval (unattended)` where it
+  used to write `approved (unattended)` or `ready-for-engineering-review (unattended)`.
+  Those two words now always mean a PM signed the file off. Confirming at takeover
+  restores them.
+- An agent can start a stage once the person agrees. The skills no longer block agents
+  from starting them; each opens with a "Starting" paragraph that makes an agent stop
+  and ask if nobody asked for the stage. The person still answers every check-in.
+- Scout, prototype, and PRD can start from a tracker issue: `/nlyu-pm:prd issue 412`
+  with the issue's text, or `issue:` in the answers file. The issue becomes an
+  opportunity with `Origin: issue <id>`, is saved with personal details removed, and
+  is treated as a request, not as evidence. The plugin never signs in to a tracker.
 
 ## 0.12.1 (2026-12-15)
 

@@ -1,11 +1,17 @@
 ---
 name: create-skill
-description: Skill builder stage of the nlyu-pm workflow. Turn one repeatable PM practice into a small project-local skill, test it once in a fresh session, and revise it once. Independent of the other stages. Optional text after the command describes the task or pastes existing material.
-disable-model-invocation: true
+description: Skill builder stage of the nlyu-pm workflow. Turn one repeatable PM practice into a small project-local skill, test it once in a fresh session, and revise it once. Independent of the other stages. Optional text after the command describes the task or pastes existing material. Start it only when the user asks for this stage or has agreed to run it.
 argument-hint: "[describe the recurring PM task or paste an existing prompt/checklist]"
 ---
 
 # /nlyu-pm:create-skill (Skill builder)
+
+**Starting.** A person starts this stage: by typing the command, or by telling an agent
+to run it. An agent may start it only after the person agreed to this stage in this
+conversation, or when the instruction the agent was given asks for it. If you
+are reading this on your own initiative, with neither, stop here: say in one line what
+the stage does and ask whether to run it. Agreeing to start is not agreeing to what
+follows; the person still answers every check-in.
 
 You are guiding a product manager with limited technical experience. Read
 `<plugin-root>/resources/shared-rules.md` (sections 1, 3, 5, 8, 11) and

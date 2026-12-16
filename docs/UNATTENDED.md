@@ -2,8 +2,8 @@
 
 For agent pipelines. Add the word `unattended` to a stage command and the stage asks
 nothing. It takes each decision from answers you give in advance or from its own
-recommendation, records which, and marks every file `(unattended)` so nobody mistakes it
-for a PM's decision.
+recommendation, records which, and saves every file as
+`awaiting-pm-approval (unattended)` so nobody mistakes it for a PM's decision.
 
 Without the word nothing changes: a PM answers each check-in, as before.
 
@@ -46,12 +46,13 @@ does not run unattended.
 codex exec '$scout unattended'
 ```
 
-**A worker agent in a swarm.** The skills are not offered to agents on their own
-initiative, on purpose, so point the worker at the file: "Read
+**A worker agent in a swarm.** Tell the worker to run the stage unattended, for example
+"run `/nlyu-pm:scout unattended` in `<workspace folder>`". It starts the skill itself. On
+a host without skills, point it at the file: "Read
 `plugins/nlyu-pm/skills/scout/SKILL.md` in a clone of this repository and follow it,
-unattended, in `<workspace folder>`." Run each stage as a top-level agent where you can.
-A worker that cannot start its own subagent runs the evidence review itself, and the
-review file then says "same session (not independent)".
+unattended". Run each stage as a top-level agent where you can. A worker that cannot
+start its own subagent runs the evidence review itself, and the review file then says
+"same session (not independent)".
 
 ## Answer questions in advance
 
@@ -66,11 +67,23 @@ persona: null                   # your own product: the user to design for
 mandate: null                   # your own product: the brief, one line
 competitors: []                 # your own product: names or page addresses
 exclusions: []                  # anything out of bounds
-setup_only: false               # scout: set the product up and stop before research
+setup_only: false               # scout: set the product up and stop before research; take it out for the next run
 restart: false                  # redo a stage that is already approved
 opportunity: null               # prototype or PRD with no discovery brief
 flow: null                      # PRD with no prototype
+issue: null                     # start from a tracker issue: a public link, or id, title, and text (below)
 answers: {}                     # any other question, by its header, for example `Now: OPP-002`
+```
+
+An issue that is not a public page is given in full:
+
+```yaml
+issue:
+  id: "412"
+  title: "Dashboard cannot filter by region"
+  text: |
+    Operations leads export the dashboard every week because it cannot be
+    narrowed to one region.
 ```
 
 In an empty folder `product` is required. Inside a repository, that repository is the
@@ -92,6 +105,12 @@ Needs: only for needs-input or blocked, what to supply or fix
 ```
 
 `.pm/session.yaml` holds the same state, with every decision and who took it.
+
+Where a guided run writes `approved` or `ready-for-engineering-review`, an unattended
+run writes `awaiting-pm-approval (unattended)`, and the PRD's `Approved by` row says
+`none`. A tool that waits for a PM's sign-off should look for those two words and will
+not find them until a PM confirms the run. [CONTRACT.md](CONTRACT.md) lists every file
+name, status word, and PRD table a tool can rely on.
 
 ## What it will not do
 

@@ -2,10 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Status | draft / ready-for-engineering-review (with the inputs in brackets when any was typed in at an intake, and `(unattended)` when no PM decided) |
+| Status | draft / ready-for-engineering-review (with the inputs in brackets when any was typed in at an intake). An unattended run writes `awaiting-pm-approval (unattended)` in place of `ready-for-engineering-review` |
 | Approved | <date and time, or not yet> |
+| Approved by | PM / none (an unattended run, until a PM confirms it) |
 | Revision | <n> |
 | Product · case lane | <product> · <lane> |
+| Issue | <id · title · link, when the stage started from an issue; otherwise none> |
 | Source commits | <owner/repo @ sha>; <companion @ sha> |
 | Based on | 01-discovery.md rev <n> (OPP-###) · 02-prototype.md rev <n>; or, for an input typed in at an intake, OPP-### (PM-provided, no discovery brief) · flow from .pm/intake/flow.md (not prototyped) |
 | Review | outputs/03-prd-review.md |
@@ -72,7 +74,12 @@ QUO-### · <role> · <date> · <URL>
 - Dependency: <…>
 - Risk: <…>
 - Assumption: <…>
-- OPEN-###: <question> · owner · changes scope? yes/no
+
+Open questions:
+
+| ID | Question | Owner (product / engineering) | Blocking (yes / no) | Changes scope (yes / no) | Bears on |
+|---|---|---|---|---|---|
+| OPEN-001 | | | | | REQ-### |
 
 ## 11. Decision record
 | Check-in | Recommendation | Your decision | Reason |
@@ -97,7 +104,12 @@ Questions only engineering can answer:
 - OPEN-###: …
 
 
-- Code touchpoints:
+Code touchpoints:
+
+| Path | What it is | Label | Requirements |
+|---|---|---|---|
+| | | Verified / Inferred | REQ-### |
+
 - API implications:
 - Data and state implications:
 - Permissions:

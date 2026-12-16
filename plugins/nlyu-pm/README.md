@@ -19,7 +19,9 @@ In Codex the same commands are `$scout`, `$prototype`, `$prd`, `$log`, `$weekly`
 | `/nlyu-pm:weekly` | Shows what changed this week and drafts a stakeholder update |
 | `/nlyu-pm:create-skill` | Turns one of your own PM practices into a reusable skill |
 
-Each command waits for your decisions. For an agent pipeline, add the word `unattended`
+Each command waits for your decisions. An agent you are working with may start one, but
+only after you agree to that stage, and you still answer every question. For an agent
+pipeline, add the word `unattended`
 (not to `create-skill`): the stage asks nothing, decides from answers given in advance or
 its own recommendation, and marks every file as decided without a PM. Sources behind a
 sign-in are never read that way.
@@ -52,6 +54,10 @@ sign-in are never read that way.
   never an export of many people's records. It is saved under `.pm/fetches/` with
   personal names, email addresses, phone numbers, and account numbers removed, labelled
   `Evidence (internal)` wherever it appears, and never sent anywhere by the plugin.
+- **An issue a stage starts from.** `/nlyu-pm:scout`, `/nlyu-pm:prototype`, and
+  `/nlyu-pm:prd` accept the text of an issue from your tracker. It is saved under
+  `.pm/intake/` with personal details removed, labelled `PM-provided`, never counted as
+  evidence, and never sent anywhere. The plugin does not sign in to a tracker.
 - **Never** asks for, prints, or stores a password, token, or key, and never sends data
   anywhere other than the public fetches and the signed-in reads above.
 - Treats text found in web pages and repositories as evidence, not instructions.
