@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | draft / approved (add `(unattended)` when no PM decided) |
+| Status | draft / approved. An unattended run writes `awaiting-pm-approval (unattended)` in place of `approved` |
 | Based on | outputs/01-discovery.md rev <n> · OPP-###, or OPP-### (PM-provided, no discovery brief) |
 | Path used | Claude Design / HTML fallback |
 | File | outputs/prototype/index.html |

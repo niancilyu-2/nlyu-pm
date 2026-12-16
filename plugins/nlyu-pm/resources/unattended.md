@@ -96,14 +96,18 @@ file asks:
 
 ## How the files are marked
 
-- The `Status` row of every output file ends with `(unattended)`, for example
-  `approved (unattended)` or `ready-for-engineering-review (unattended)`. The stage
-  summary line ends with `· unattended`.
+- Where a guided run would write `approved` or `ready-for-engineering-review` in an
+  output file's `Status` row, write `awaiting-pm-approval (unattended)`. Those two words
+  mean a PM signed the file off, so a reader or a tool that looks for them must not find
+  them here. `provisional`, `draft`, and `complete` keep their word and add
+  `(unattended)`. The stage summary line ends the same way.
+- The PRD's `Approved by` row says `none`.
 - One line under the header table: "Unattended run for `<operator>`. The decisions below
   were taken without a PM and have not been confirmed by one."
 - `stages.<stage>.unattended: true` in `session.yaml`, set when the stage saves its
-  output file. Later stages may build on the file; they carry the mark forward in their
-  `Based on` row.
+  output file. The stage's `status` there is still `approved`, so a later stage can
+  build on the file; the key beside it is what says no PM signed it. A later stage
+  carries the mark forward in its `Based on` row.
 
 ## The last reply
 
@@ -127,6 +131,7 @@ setup. Write `Decisions: none` when no check-in was reached, and leave out `Next
 
 When a guided run starts on a stage marked `unattended: true`, say so in one line, list
 the decisions the agent took, and ask (header `Takeover`, "This stage ran without you.
-What now?"): **Confirm its decisions** (record one `D-###` with `checkin: takeover`,
-remove the mark from the file and the session), **Restart with me deciding**, or **Leave
-it as it is**.
+What now?"): **Confirm its decisions** (record one `D-###` with `checkin: takeover`, set
+the file's status to `approved` or `ready-for-engineering-review`, remove the mark from
+the file and the session, and set the PRD's `Approved by` row to `PM`),
+**Restart with me deciding**, or **Leave it as it is**.

@@ -37,7 +37,9 @@ Needs: permission to read the plugin folder (the Read, Glob, and Grep tools)
 without pretending to make engineering decisions.
 
 **Outcome:** `outputs/03-prd.md` with status `ready-for-engineering-review`, plus
-`outputs/03-prd-review.md`.
+`outputs/03-prd-review.md`. The PRD is also the handoff: its header and its requirement,
+acceptance, open-question, and touchpoint tables keep a fixed shape
+(`<plugin-root>/contract.json`), so a tool can file the work as issues straight from it.
 
 ## Open the stage
 
@@ -101,8 +103,9 @@ Fill every section. Apply the case's `exclusions` from `case.yaml`. Rules:
   the PRD.
 - Appendix A opens with the Feasibility read: every discovery constraint re-checked at its
   line range, the touchpoints counted by label, which layers were and were not read, and
-  the two or three questions only engineering can answer. Then the touchpoints with labels
-  and paths.
+  the two or three questions only engineering can answer. Then the touchpoints as a
+  table: path, what it is, label, and the `REQ-###` each one serves, so the work can be
+  split by requirement without two pieces touching the same file unknowingly.
 - Voice of the customer (after an intake, from `.pm/evidence/quotes.md`; with no quote
   attached to the opportunity, write "No verbatim customer evidence logged yet" and
   skip the proposal): propose three quotes from the discovery quote bank (section 4b)
@@ -189,6 +192,13 @@ confirms the open product questions. Record `D-###`.
 
 ## Step 7: Save and close
 
+- Check the handoff tables before saving, because other tools file issues from them.
+  Keep the template's headings and column names exactly. The header's `Approved by` row
+  says `PM` only when a PM approved the handoff check-in in this conversation, otherwise
+  `none`. The `Issue` row names the issue the stage started from, or `none`. Every
+  `AC-###` names the `REQ-###` it verifies, every touchpoint row names the requirements
+  it serves, every open question has an owner, and no table cell contains a `|`
+  character.
 - Set the PRD status to `ready-for-engineering-review`, adding the inputs in brackets
   when any came from an intake (`intake.md`, "What changes downstream"); fill the
   `Based on` row, section 11, and Appendix A; copy the draft to `outputs/03-prd.md` and
